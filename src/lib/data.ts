@@ -1101,5 +1101,62 @@ export const movies: Movie[] = [
       { name: 'Kabir Khan', role: 'Director' },
       { name: 'V. Vijayendra Prasad', role: 'Writer' },
     ],
+  },
+  {
+    id: '59',
+    title: 'Gangs of Wasseypur',
+    image: 'https://placehold.co/400x600/A52A2A/FFFFFF.png',
+    duration: '5h 21m',
+    language: 'Hindi',
+    genre: 'Action',
+    description: 'A clash between Sultan and Shahid Khan leads to the expulsion of Khan from Wasseypur, and ignites a deadly blood feud spanning three generations.',
+    releaseYear: 2012,
+    cast: [
+      { name: 'Manoj Bajpayee', role: 'Sardar Khan', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Nawazuddin Siddiqui', role: 'Faisal Khan', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Richa Chadha', role: 'Nagma Khatoon', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Anurag Kashyap', role: 'Director' },
+      { name: 'Anurag Kashyap', role: 'Writer' },
+    ],
+  },
+  {
+    id: '60',
+    title: 'Barfi!',
+    image: 'https://placehold.co/400x600/87CEEB/000000.png',
+    duration: '2h 31m',
+    language: 'Hindi',
+    genre: 'Comedy',
+    description: 'Three young people learn that love can neither be defined nor contained by society\'s norms of normal and abnormal.',
+    releaseYear: 2012,
+    cast: [
+      { name: 'Ranbir Kapoor', role: 'Murphy "Barfi" Johnson', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Priyanka Chopra', role: 'Jhilmil Chatterjee', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Ileana D\'Cruz', role: 'Shruti Ghosh Sengupta', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Anurag Basu', role: 'Director' },
+      { name: 'Anurag Basu', role: 'Writer' },
+    ],
+  },
+  {
+    id: '61',
+    title: 'Andhadhun',
+    image: 'https://placehold.co/400x600/708090/FFFFFF.png',
+    duration: '2h 19m',
+    language: 'Hindi',
+    genre: 'Thriller',
+    description: 'A series of mysterious events change the life of a blind pianist, who must now report a crime that he should technically not know about.',
+    releaseYear: 2018,
+    cast: [
+      { name: 'Ayushmann Khurrana', role: 'Akash', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Tabu', role: 'Simi', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Radhika Apte', role: 'Sophie', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Sriram Raghavan', role: 'Director' },
+      { name: 'Sriram Raghavan', role: 'Writer' },
+    ],
   }
 ];
