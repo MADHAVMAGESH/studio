@@ -4,7 +4,7 @@ import Image from 'next/image';
 import type { Movie } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Bookmark, Clock, Eye, Calendar } from 'lucide-react';
+import { Bookmark, Clock, Eye, Calendar, Tv } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 interface MovieCardProps {
@@ -15,6 +15,8 @@ interface MovieCardProps {
 }
 
 export function MovieCard({ movie, isWatchlisted, onWatchlistToggle, onViewDetails }: MovieCardProps) {
+  const isWebSeries = movie.duration.includes('Seasons');
+  
   return (
     <Card className="overflow-hidden group transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1">
       <CardContent className="p-0">
@@ -25,7 +27,7 @@ export function MovieCard({ movie, isWatchlisted, onWatchlistToggle, onViewDetai
             width={400}
             height={600}
             className="w-full h-auto object-cover aspect-[2/3] transition-transform duration-300 group-hover:scale-105"
-            data-ai-hint={`${movie.genre.toLowerCase()} movie poster`}
+            data-ai-hint={`${movie.genre.toLowerCase()} ${isWebSeries ? 'series' : 'movie'} poster`}
           />
           <div className="absolute top-2 right-2 flex flex-col gap-2">
             <Button
@@ -51,7 +53,7 @@ export function MovieCard({ movie, isWatchlisted, onWatchlistToggle, onViewDetai
                         <span>{movie.releaseYear}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Clock size={12}/>
+                        {isWebSeries ? <Tv size={12} /> : <Clock size={12} />}
                         <span>{movie.duration}</span>
                     </div>
                  </div>
@@ -60,7 +62,7 @@ export function MovieCard({ movie, isWatchlisted, onWatchlistToggle, onViewDetai
         </div>
         <div className="p-4 bg-card-foreground/5">
            <p className="text-sm text-muted-foreground line-clamp-2 mb-4 h-10">{movie.description}</p>
-           <Button variant="outline" className="w-full" onClick={() => onViewDetails(movie)}>
+           <Button variant="outline" className="w-full" onClick={() => onViewDetails(movie)} disabled={isWebSeries}>
               <Eye className="mr-2 h-4 w-4" /> View Details
            </Button>
         </div>

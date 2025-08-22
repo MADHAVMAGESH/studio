@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
-import type { Movie, Genre } from '@/lib/types';
-import { movies as allMovies } from '@/lib/data';
+import type { Movie, Genre, WebSeries } from '@/lib/types';
+import { movies as allMovies, webSeries as allWebSeries } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -15,17 +15,19 @@ import { MovieCard } from '@/components/movie-card';
 import { MovieTableRow } from '@/components/movie-table-row';
 import { MovieDetailsDialog } from '@/components/movie-details-dialog';
 import { RecommendationsDialog } from '@/components/recommendations-dialog';
-import { List, Rows, Film, Sparkles, Search, Calendar } from 'lucide-react';
+import { List, Rows, Film, Sparkles, Search, Calendar, Tv } from 'lucide-react';
 import { GenreIcon } from '@/components/genre-icon';
 import { Input } from '@/components/ui/input';
 
 const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Fantasy', 'Animation', 'Drama', 'Sci-Fi'];
-const years = [2026, 2025, 2024, 2023, 2020, 2019, 2017, 2016, 2015, 2011, 2010, 2009, 2006, 2003, 2001, 2000, 1995, 1994, 1977, 1972];
+const years = Array.from(new Set([...allMovies, ...allWebSeries].map(item => item.releaseYear))).sort((a, b) => b - a);
 
 type ViewMode = 'list' | 'table';
+type ContentType = 'movies' | 'series';
 
 export default function Home() {
   const [viewMode, setViewMode] = useState<ViewMode>('list');
+  const [contentType, setContentType] = useState<ContentType>('movies');
   const [selectedGenre, setSelectedGenre] = useState<Genre | 'all'>('all');
   const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
   const [watchlist, setWatchlist] = useState<Set<string>>(new Set());
@@ -57,13 +59,13 @@ export default function Home() {
     }
   }, [watchlist, isClient]);
 
-  const handleWatchlistToggle = (movieId: string) => {
+  const handleWatchlistToggle = (itemId: string) => {
     setWatchlist(prev => {
       const newWatchlist = new Set(prev);
-      if (newWatchlist.has(movieId)) {
-        newWatchlist.delete(movieId);
+      if (newWatchlist.has(itemId)) {
+        newWatchlist.delete(itemId);
       } else {
-        newWatchlist.add(movieId);
+        newWatchlist.add(itemId);
       }
       return newWatchlist;
     });
@@ -74,29 +76,30 @@ export default function Home() {
     setIsDetailsOpen(true);
   };
   
-  const filteredMovies = useMemo(() => {
-    let movies = allMovies;
+  const filteredContent = useMemo(() => {
+    let items: (Movie | WebSeries)[] = contentType === 'movies' ? allMovies : allWebSeries;
+    
     if (selectedGenre !== 'all') {
-      movies = movies.filter(movie => movie.genre === selectedGenre);
+      items = items.filter(item => item.genre === selectedGenre);
     }
     if (selectedYear !== 'all') {
-        movies = movies.filter(movie => movie.releaseYear === selectedYear);
+        items = items.filter(item => item.releaseYear === selectedYear);
     }
     if (searchQuery) {
-        movies = movies.filter(movie => movie.title.toLowerCase().includes(searchQuery.toLowerCase()));
+        items = items.filter(item => item.title.toLowerCase().includes(searchQuery.toLowerCase()));
     }
-    return movies;
-  }, [selectedGenre, selectedYear, searchQuery]);
+    return items;
+  }, [contentType, selectedGenre, selectedYear, searchQuery]);
 
-  const groupedMovies = useMemo(() => {
-    return filteredMovies.reduce((acc, movie) => {
-      (acc[movie.language] = acc[movie.language] || []).push(movie);
+  const groupedContent = useMemo(() => {
+    return filteredContent.reduce((acc, item) => {
+      (acc[item.language] = acc[item.language] || []).push(item);
       return acc;
-    }, {} as Record<string, Movie[]>);
-  }, [filteredMovies]);
+    }, {} as Record<string, (Movie | WebSeries)[]>);
+  }, [filteredContent]);
 
   const sortedLanguageGroups = useMemo(() => {
-    return Object.entries(groupedMovies).sort(([langA], [langB]) => {
+    return Object.entries(groupedContent).sort(([langA], [langB]) => {
       if (langA === 'Tamil') return -1;
       if (langB === 'Tamil') return 1;
       if (langA === 'English') return -1;
@@ -111,7 +114,7 @@ export default function Home() {
       if (langB === 'Japanese') return 1;
       return langA.localeCompare(langB);
     });
-  }, [groupedMovies]);
+  }, [groupedContent]);
 
   const watchlistMovies = useMemo(() => {
     return allMovies.filter(movie => watchlist.has(movie.id));
@@ -120,6 +123,8 @@ export default function Home() {
   if (!isClient) {
     return null;
   }
+
+  const isMovie = (item: Movie | WebSeries): item is Movie => 'duration' in item;
 
   return (
     <>
@@ -131,13 +136,23 @@ export default function Home() {
                 <Film className="h-6 w-6 text-primary" />
                 <span className="inline-block font-bold text-xl font-headline">Reel Time</span>
               </a>
+               <div className="p-1 bg-secondary rounded-md flex items-center">
+                    <Button variant={contentType === 'movies' ? 'default' : 'ghost'} size="sm" onClick={() => setContentType('movies')} aria-label="Movies">
+                        <Film className="h-4 w-4" />
+                        <span className="ml-2 hidden sm:inline">Movies</span>
+                    </Button>
+                    <Button variant={contentType === 'series' ? 'default' : 'ghost'} size="sm" onClick={() => setContentType('series')} aria-label="Web Series">
+                        <Tv className="h-4 w-4" />
+                        <span className="ml-2 hidden sm:inline">Web Series</span>
+                    </Button>
+                </div>
             </div>
 
              <div className="flex flex-1 items-center justify-center px-4">
                <div className="w-full max-w-sm relative">
                  <Input
                     type="search"
-                    placeholder="Search for movies..."
+                    placeholder={`Search for ${contentType}...`}
                     className="pl-10"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -147,7 +162,7 @@ export default function Home() {
             </div>
 
             <div className="flex items-center justify-end space-x-2">
-                <Button variant="outline" onClick={() => setIsRecommendationsOpen(true)}>
+                <Button variant="outline" onClick={() => setIsRecommendationsOpen(true)} disabled={contentType === 'series'}>
                     <Sparkles className="mr-2 h-4 w-4" />
                     AI Recommends
                 </Button>
@@ -210,19 +225,29 @@ export default function Home() {
                 </div>
             </div>
 
-            {sortedLanguageGroups.length > 0 ? sortedLanguageGroups.map(([language, movies]) => (
+            {sortedLanguageGroups.length > 0 ? sortedLanguageGroups.map(([language, items]) => (
                 <section key={language} className="mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-6 border-b-2 border-primary pb-2">{language}</h2>
                     {viewMode === 'list' ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                            {movies.map(movie => (
+                            {items.map(item => (
+                                isMovie(item) ? (
                                 <MovieCard
-                                    key={movie.id}
-                                    movie={movie}
-                                    isWatchlisted={watchlist.has(movie.id)}
+                                    key={item.id}
+                                    movie={item}
+                                    isWatchlisted={watchlist.has(item.id)}
                                     onWatchlistToggle={handleWatchlistToggle}
                                     onViewDetails={handleViewDetails}
                                 />
+                                ) : (
+                                 <MovieCard
+                                    key={item.id}
+                                    movie={{...item, duration: `${item.seasons} Seasons`}}
+                                    isWatchlisted={watchlist.has(item.id)}
+                                    onWatchlistToggle={handleWatchlistToggle}
+                                    onViewDetails={() => { /* no details for web series yet */}}
+                                />
+                                )
                             ))}
                         </div>
                     ) : (
@@ -234,19 +259,29 @@ export default function Home() {
                                     <TableHead>Title</TableHead>
                                     <TableHead>Genre</TableHead>
                                     <TableHead>Year</TableHead>
-                                    <TableHead>Duration</TableHead>
+                                    <TableHead>{contentType === 'movies' ? 'Duration' : 'Seasons'}</TableHead>
                                     <TableHead>Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {movies.map(movie => (
+                                {items.map(item => (
+                                   isMovie(item) ? (
                                     <MovieTableRow
-                                        key={movie.id}
-                                        movie={movie}
-                                        isWatchlisted={watchlist.has(movie.id)}
+                                        key={item.id}
+                                        movie={item}
+                                        isWatchlisted={watchlist.has(item.id)}
                                         onWatchlistToggle={handleWatchlistToggle}
                                         onViewDetails={handleViewDetails}
                                     />
+                                   ) : (
+                                     <MovieTableRow
+                                        key={item.id}
+                                        movie={{...item, duration: `${item.seasons} Seasons`}}
+                                        isWatchlisted={watchlist.has(item.id)}
+                                        onWatchlistToggle={handleWatchlistToggle}
+                                        onViewDetails={() => { /* no details for web series yet */}}
+                                    />
+                                   )
                                 ))}
                             </TableBody>
                         </Table>
@@ -255,7 +290,7 @@ export default function Home() {
                 </section>
             )) : (
                  <div className="text-center py-20 text-muted-foreground">
-                    <p className="text-lg">No movies found.</p>
+                    <p className="text-lg">No {contentType} found.</p>
                     <p>Try adjusting your search or filters.</p>
                 </div>
             )}

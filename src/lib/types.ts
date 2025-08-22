@@ -23,3 +23,16 @@ export interface Movie {
   crew: CrewMember[];
   releaseYear: number;
 }
+
+export interface WebSeries {
+  id: string;
+  title: string;
+  image: string;
+  seasons: number;
+  language: string;
+  genre: Genre;
+  description: string;
+  cast: CastMember[];
+  crew: CrewMember[];
+  releaseYear: number;
+}

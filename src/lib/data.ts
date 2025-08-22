@@ -1,5 +1,5 @@
 
-import type { Movie } from './types';
+import type { Movie, WebSeries } from './types';
 
 export const movies: Movie[] = [
   {
@@ -1159,4 +1159,118 @@ export const movies: Movie[] = [
       { name: 'Sriram Raghavan', role: 'Writer' },
     ],
   }
+];
+
+export const webSeries: WebSeries[] = [
+    {
+      id: 'ws1',
+      title: 'Stranger Things',
+      image: 'https://placehold.co/400x600/E50914/FFFFFF.png',
+      seasons: 4,
+      language: 'English',
+      genre: 'Sci-Fi',
+      description: 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.',
+      releaseYear: 2016,
+      cast: [
+        { name: 'Winona Ryder', role: 'Joyce Byers', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'David Harbour', role: 'Jim Hopper', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Millie Bobby Brown', role: 'Eleven', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'The Duffer Brothers', role: 'Creators' },
+      ],
+    },
+    {
+      id: 'ws2',
+      title: 'The Crown',
+      image: 'https://placehold.co/400x600/2F3B4E/FFFFFF.png',
+      seasons: 6,
+      language: 'English',
+      genre: 'Drama',
+      description: 'Follows the political rivalries and romance of Queen Elizabeth II\'s reign and the events that shaped the second half of the 20th century.',
+      releaseYear: 2016,
+      cast: [
+        { name: 'Claire Foy', role: 'Queen Elizabeth II', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Olivia Colman', role: 'Queen Elizabeth II', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Imelda Staunton', role: 'Queen Elizabeth II', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'Peter Morgan', role: 'Creator' },
+      ],
+    },
+    {
+      id: 'ws3',
+      title: 'Sacred Games',
+      image: 'https://placehold.co/400x600/B22222/FFFFFF.png',
+      seasons: 2,
+      language: 'Hindi',
+      genre: 'Thriller',
+      description: 'A link in their pasts leads an honest cop to a fugitive gang boss, whose cryptic warning spurs the officer on a quest to save Mumbai from cataclysm.',
+      releaseYear: 2018,
+      cast: [
+        { name: 'Saif Ali Khan', role: 'Sartaj Singh', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Nawazuddin Siddiqui', role: 'Ganesh Gaitonde', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Pankaj Tripathi', role: 'Guruji', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'Vikramaditya Motwane', role: 'Director' },
+        { name: 'Anurag Kashyap', role: 'Director' },
+      ],
+    },
+     {
+      id: 'ws4',
+      title: 'Mirzapur',
+      image: 'https://placehold.co/400x600/4CAF50/FFFFFF.png',
+      seasons: 2,
+      language: 'Hindi',
+      genre: 'Action',
+      description: 'The iron-fisted Akhandanand Tripathi is a millionaire carpet exporter and the mafia don of Mirzapur. His son, Munna, is an unworthy, power-hungry heir who will stop at nothing to inherit his father\'s legacy.',
+      releaseYear: 2018,
+      cast: [
+        { name: 'Pankaj Tripathi', role: 'Akhandanand "Kaleen" Tripathi', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Ali Fazal', role: 'Guddu Pandit', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Divyendu Sharma', role: 'Munna Tripathi', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'Karan Anshuman', role: 'Creator' },
+        { name: 'Puneet Krishna', role: 'Creator' },
+      ],
+    },
+    {
+      id: 'ws5',
+      title: 'La Casa de Papel',
+      image: 'https://placehold.co/400x600/D32F2F/FFFFFF.png',
+      seasons: 5,
+      language: 'Spanish',
+      genre: 'Thriller',
+      description: 'An unusual group of robbers attempt to carry out the most perfect robbery in Spanish history - stealing 2.4 billion euros from the Royal Mint of Spain.',
+      releaseYear: 2017,
+      cast: [
+        { name: 'Úrsula Corberó', role: 'Tokio', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Álvaro Morte', role: 'El Profesor', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Itziar Ituño', role: 'Raquel Murillo', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'Álex Pina', role: 'Creator' },
+      ],
+    },
+     {
+      id: 'ws6',
+      title: 'Lupin',
+      image: 'https://placehold.co/400x600/1E1E1E/FFFFFF.png',
+      seasons: 3,
+      language: 'French',
+      genre: 'Thriller',
+      description: 'Inspired by the adventures of Arsène Lupin, gentleman thief Assane Diop sets out to avenge his father for an injustice inflicted by a wealthy family.',
+      releaseYear: 2021,
+      cast: [
+        { name: 'Omar Sy', role: 'Assane Diop', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Ludivine Sagnier', role: 'Claire', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Clotilde Hesme', role: 'Juliette Pellegrini', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'George Kay', role: 'Creator' },
+        { name: 'François Uzan', role: 'Creator' },
+      ],
+    },
 ];

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import type { Movie } from '@/lib/types';
 import { TableRow, TableCell } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { Bookmark, Clock, Eye, Calendar } from 'lucide-react';
+import { Bookmark, Clock, Eye, Calendar, Tv } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { GenreIcon } from './genre-icon';
 
@@ -16,6 +16,8 @@ interface MovieTableRowProps {
 }
 
 export function MovieTableRow({ movie, isWatchlisted, onWatchlistToggle, onViewDetails }: MovieTableRowProps) {
+  const isWebSeries = movie.duration.includes('Seasons');
+
   return (
     <TableRow className="hover:bg-card-foreground/5 transition-colors duration-200">
       <TableCell>
@@ -25,7 +27,7 @@ export function MovieTableRow({ movie, isWatchlisted, onWatchlistToggle, onViewD
           width={50}
           height={75}
           className="rounded-md object-cover"
-          data-ai-hint={`${movie.genre.toLowerCase()} movie poster`}
+          data-ai-hint={`${movie.genre.toLowerCase()} ${isWebSeries ? 'series' : 'movie'} poster`}
         />
       </TableCell>
       <TableCell className="font-medium font-headline">{movie.title}</TableCell>
@@ -43,7 +45,7 @@ export function MovieTableRow({ movie, isWatchlisted, onWatchlistToggle, onViewD
       </TableCell>
       <TableCell className="text-muted-foreground">
         <div className="flex items-center gap-1">
-          <Clock size={14} />
+          {isWebSeries ? <Tv size={14} /> : <Clock size={14} />}
           {movie.duration}
         </div>
       </TableCell>
@@ -61,6 +63,7 @@ export function MovieTableRow({ movie, isWatchlisted, onWatchlistToggle, onViewD
             size="sm"
             variant="outline"
             onClick={() => onViewDetails(movie)}
+            disabled={isWebSeries}
           >
              <Eye className="mr-2 h-4 w-4" />
             Details
