@@ -15,8 +15,9 @@ import { MovieCard } from '@/components/movie-card';
 import { MovieTableRow } from '@/components/movie-table-row';
 import { MovieDetailsDialog } from '@/components/movie-details-dialog';
 import { RecommendationsDialog } from '@/components/recommendations-dialog';
-import { List, Rows, Film, Sparkles } from 'lucide-react';
+import { List, Rows, Film, Sparkles, Search } from 'lucide-react';
 import { GenreIcon } from '@/components/genre-icon';
+import { Input } from '@/components/ui/input';
 
 const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror'];
 
@@ -30,6 +31,7 @@ export default function Home() {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isRecommendationsOpen, setIsRecommendationsOpen] = useState(false);
   const [isClient, setIsClient] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   
   useEffect(() => {
     setIsClient(true);
@@ -71,9 +73,15 @@ export default function Home() {
   };
   
   const filteredMovies = useMemo(() => {
-    if (selectedGenre === 'all') return allMovies;
-    return allMovies.filter(movie => movie.genre === selectedGenre);
-  }, [selectedGenre]);
+    let movies = allMovies;
+    if (selectedGenre !== 'all') {
+      movies = movies.filter(movie => movie.genre === selectedGenre);
+    }
+    if (searchQuery) {
+        movies = movies.filter(movie => movie.title.toLowerCase().includes(searchQuery.toLowerCase()));
+    }
+    return movies;
+  }, [selectedGenre, searchQuery]);
 
   const groupedMovies = useMemo(() => {
     return filteredMovies.reduce((acc, movie) => {
@@ -110,7 +118,20 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="flex flex-1 items-center justify-end space-x-2">
+             <div className="flex flex-1 items-center justify-center px-4">
+               <div className="w-full max-w-sm relative">
+                 <Input
+                    type="search"
+                    placeholder="Search for movies..."
+                    className="pl-10"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                 />
+                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                </div>
+            </div>
+
+            <div className="flex items-center justify-end space-x-2">
                 <Button variant="outline" onClick={() => setIsRecommendationsOpen(true)}>
                     <Sparkles className="mr-2 h-4 w-4" />
                     AI Recommends
@@ -195,8 +216,8 @@ export default function Home() {
                 </section>
             )) : (
                  <div className="text-center py-20 text-muted-foreground">
-                    <p className="text-lg">No movies found for &quot;{selectedGenre}&quot;.</p>
-                    <p>Try selecting another genre.</p>
+                    <p className="text-lg">No movies found.</p>
+                    <p>Try adjusting your search or filters.</p>
                 </div>
             )}
         </main>
