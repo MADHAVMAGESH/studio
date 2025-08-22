@@ -82,6 +82,14 @@ export default function Home() {
     }, {} as Record<string, Movie[]>);
   }, [filteredMovies]);
 
+  const sortedLanguageGroups = useMemo(() => {
+    return Object.entries(groupedMovies).sort(([langA], [langB]) => {
+      if (langA === 'Tamil') return -1;
+      if (langB === 'Tamil') return 1;
+      return langA.localeCompare(langB);
+    });
+  }, [groupedMovies]);
+
   const watchlistMovies = useMemo(() => {
     return allMovies.filter(movie => watchlist.has(movie.id));
   }, [watchlist]);
@@ -143,7 +151,7 @@ export default function Home() {
                 </div>
             </div>
 
-            {Object.keys(groupedMovies).length > 0 ? Object.entries(groupedMovies).map(([language, movies]) => (
+            {sortedLanguageGroups.length > 0 ? sortedLanguageGroups.map(([language, movies]) => (
                 <section key={language} className="mb-12">
                     <h2 className="text-3xl font-bold font-headline mb-6 border-b-2 border-primary pb-2">{language}</h2>
                     {viewMode === 'list' ? (
