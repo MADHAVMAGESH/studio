@@ -19,8 +19,8 @@ import { List, Rows, Film, Sparkles, Search, Calendar } from 'lucide-react';
 import { GenreIcon } from '@/components/genre-icon';
 import { Input } from '@/components/ui/input';
 
-const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Fantasy'];
-const years = [2026, 2025, 2024, 2023, 2019, 2017];
+const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Fantasy', 'Animation'];
+const years = [2026, 2025, 2024, 2023, 2020, 2019, 2017];
 
 type ViewMode = 'list' | 'table';
 

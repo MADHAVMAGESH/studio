@@ -21,7 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
 import type { Movie, Genre } from '@/lib/types';
 
-const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Fantasy'];
+const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Fantasy', 'Animation'];
 
 const formSchema = z.object({
   viewingHistory: z.string().min(1, 'Please enter at least one movie you have watched.'),

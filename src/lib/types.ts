@@ -9,7 +9,7 @@ export interface CrewMember {
   role: string;
 }
 
-export type Genre = 'Action' | 'Thriller' | 'Comedy' | 'Romance' | 'Horror' | 'Fantasy';
+export type Genre = 'Action' | 'Thriller' | 'Comedy' | 'Romance' | 'Horror' | 'Fantasy' | 'Animation';
 
 export interface Movie {
   id: string;
