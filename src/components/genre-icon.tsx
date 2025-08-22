@@ -2,7 +2,7 @@
 
 import type { Genre } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Swords, Clapperboard, Heart, Ghost, Laugh, Film, Wand2, Smile } from 'lucide-react';
+import { Swords, Clapperboard, Heart, Ghost, Laugh, Film, Wand2, Smile, Theater, Rocket } from 'lucide-react';
 
 export function GenreIcon({ genre, className }: { genre: Genre, className?: string }) {
   const commonClasses = cn("h-4 w-4", className);
@@ -21,6 +21,10 @@ export function GenreIcon({ genre, className }: { genre: Genre, className?: stri
       return <Wand2 className={commonClasses} />;
     case 'Animation':
       return <Smile className={commonClasses} />;
+    case 'Drama':
+      return <Theater className={commonClasses} />;
+    case 'Sci-Fi':
+        return <Rocket className={commonClasses} />;
     default:
       return <Film className={commonClasses} />;
   }
