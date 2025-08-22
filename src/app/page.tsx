@@ -1,3 +1,210 @@
+"use client";
+
+import { useState, useEffect, useMemo } from 'react';
+import type { Movie, Genre } from '@/lib/types';
+import { movies as allMovies } from '@/lib/data';
+import { Button } from '@/components/ui/button';
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { MovieCard } from '@/components/movie-card';
+import { MovieTableRow } from '@/components/movie-table-row';
+import { MovieDetailsDialog } from '@/components/movie-details-dialog';
+import { RecommendationsDialog } from '@/components/recommendations-dialog';
+import { List, Rows, Film, Sparkles } from 'lucide-react';
+import { GenreIcon } from '@/components/genre-icon';
+
+const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror'];
+
+type ViewMode = 'list' | 'table';
+
 export default function Home() {
-  return <></>;
+  const [viewMode, setViewMode] = useState<ViewMode>('list');
+  const [selectedGenre, setSelectedGenre] = useState<Genre | 'all'>('all');
+  const [watchlist, setWatchlist] = useState<Set<string>>(new Set());
+  const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [isRecommendationsOpen, setIsRecommendationsOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+  
+  useEffect(() => {
+    setIsClient(true);
+    const storedWatchlist = localStorage.getItem('reel-time-watchlist');
+    if (storedWatchlist) {
+      try {
+        const parsed = JSON.parse(storedWatchlist);
+        if (Array.isArray(parsed)) {
+          setWatchlist(new Set(parsed));
+        }
+      } catch (e) {
+        console.error("Failed to parse watchlist from localStorage", e);
+        setWatchlist(new Set());
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if(isClient) {
+      localStorage.setItem('reel-time-watchlist', JSON.stringify(Array.from(watchlist)));
+    }
+  }, [watchlist, isClient]);
+
+  const handleWatchlistToggle = (movieId: string) => {
+    setWatchlist(prev => {
+      const newWatchlist = new Set(prev);
+      if (newWatchlist.has(movieId)) {
+        newWatchlist.delete(movieId);
+      } else {
+        newWatchlist.add(movieId);
+      }
+      return newWatchlist;
+    });
+  };
+
+  const handleViewDetails = (movie: Movie) => {
+    setSelectedMovie(movie);
+    setIsDetailsOpen(true);
+  };
+  
+  const filteredMovies = useMemo(() => {
+    if (selectedGenre === 'all') return allMovies;
+    return allMovies.filter(movie => movie.genre === selectedGenre);
+  }, [selectedGenre]);
+
+  const groupedMovies = useMemo(() => {
+    return filteredMovies.reduce((acc, movie) => {
+      (acc[movie.language] = acc[movie.language] || []).push(movie);
+      return acc;
+    }, {} as Record<string, Movie[]>);
+  }, [filteredMovies]);
+
+  const watchlistMovies = useMemo(() => {
+    return allMovies.filter(movie => watchlist.has(movie.id));
+  }, [watchlist]);
+
+  if (!isClient) {
+    return null;
+  }
+
+  return (
+    <>
+      <div className="min-h-screen bg-background text-foreground">
+        <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
+          <div className="container mx-auto flex h-16 items-center space-x-4 px-4 sm:justify-between sm:space-x-0">
+            <div className="flex gap-6 md:gap-10">
+              <a href="#" className="flex items-center space-x-2">
+                <Film className="h-6 w-6 text-primary" />
+                <span className="inline-block font-bold text-xl font-headline">Reel Time</span>
+              </a>
+            </div>
+
+            <div className="flex flex-1 items-center justify-end space-x-2">
+                <Button variant="outline" onClick={() => setIsRecommendationsOpen(true)}>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    AI Recommends
+                </Button>
+                <div className="p-1 bg-secondary rounded-md flex items-center">
+                    <Button variant={viewMode === 'list' ? 'default' : 'ghost'} size="sm" onClick={() => setViewMode('list')} aria-label="List view">
+                        <List className="h-4 w-4" />
+                    </Button>
+                    <Button variant={viewMode === 'table' ? 'default' : 'ghost'} size="sm" onClick={() => setViewMode('table')} aria-label="Table view">
+                        <Rows className="h-4 w-4" />
+                    </Button>
+                </div>
+            </div>
+          </div>
+        </header>
+
+        <main className="container mx-auto p-4 md:p-8">
+            <div className="mb-8">
+                <h2 className="text-2xl font-bold font-headline mb-4">Filter by Genre</h2>
+                <div className="flex flex-wrap gap-2">
+                    <Button
+                        variant={selectedGenre === 'all' ? 'default' : 'outline'}
+                        onClick={() => setSelectedGenre('all')}
+                    >
+                        All Genres
+                    </Button>
+                    {genres.map(genre => (
+                        <Button
+                            key={genre}
+                            variant={selectedGenre === genre ? 'default' : 'outline'}
+                            onClick={() => setSelectedGenre(genre)}
+                            className="flex items-center gap-2"
+                        >
+                            <GenreIcon genre={genre} />
+                            {genre}
+                        </Button>
+                    ))}
+                </div>
+            </div>
+
+            {Object.keys(groupedMovies).length > 0 ? Object.entries(groupedMovies).map(([language, movies]) => (
+                <section key={language} className="mb-12">
+                    <h2 className="text-3xl font-bold font-headline mb-6 border-b-2 border-primary pb-2">{language}</h2>
+                    {viewMode === 'list' ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                            {movies.map(movie => (
+                                <MovieCard
+                                    key={movie.id}
+                                    movie={movie}
+                                    isWatchlisted={watchlist.has(movie.id)}
+                                    onWatchlistToggle={handleWatchlistToggle}
+                                    onViewDetails={handleViewDetails}
+                                />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="border rounded-lg">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[70px]"></TableHead>
+                                    <TableHead>Title</TableHead>
+                                    <TableHead>Genre</TableHead>
+                                    <TableHead>Duration</TableHead>
+                                    <TableHead>Actions</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {movies.map(movie => (
+                                    <MovieTableRow
+                                        key={movie.id}
+                                        movie={movie}
+                                        isWatchlisted={watchlist.has(movie.id)}
+                                        onWatchlistToggle={handleWatchlistToggle}
+                                        onViewDetails={handleViewDetails}
+                                    />
+                                ))}
+                            </TableBody>
+                        </Table>
+                        </div>
+                    )}
+                </section>
+            )) : (
+                 <div className="text-center py-20 text-muted-foreground">
+                    <p className="text-lg">No movies found for &quot;{selectedGenre}&quot;.</p>
+                    <p>Try selecting another genre.</p>
+                </div>
+            )}
+        </main>
+      </div>
+
+      <MovieDetailsDialog
+        movie={selectedMovie}
+        isOpen={isDetailsOpen}
+        onOpenChange={setIsDetailsOpen}
+      />
+      
+      <RecommendationsDialog
+        isOpen={isRecommendationsOpen}
+        onOpenChange={setIsRecommendationsOpen}
+        watchlistMovies={watchlistMovies}
+      />
+    </>
+  );
 }

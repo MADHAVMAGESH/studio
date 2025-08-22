@@ -1,0 +1,130 @@
+import type { Movie } from './types';
+
+export const movies: Movie[] = [
+  {
+    id: '1',
+    title: 'Cyber Ronin',
+    image: 'https://placehold.co/400x600/9F5BBA/262129.png',
+    duration: '2h 28m',
+    language: 'English',
+    genre: 'Action',
+    description: 'In a neon-drenched future, a disgraced samurai must navigate the criminal underworld to save his daughter from a powerful corporation.',
+    cast: [
+      { name: 'Kenji Sato', role: 'Hiro', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Anya Sharma', role: 'Cyra', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Markus Thorne', role: 'The Chairman', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'J.A. Mitchell', role: 'Director' },
+      { name: 'Lena Petrova', role: 'Writer' },
+    ],
+  },
+  {
+    id: '2',
+    title: 'The Crimson Cipher',
+    image: 'https://placehold.co/400x600/5B6DCD/262129.png',
+    duration: '1h 55m',
+    language: 'English',
+    genre: 'Thriller',
+    description: 'A brilliant cryptographer is ensnared in a web of international espionage after she deciphers an ancient, deadly code.',
+    cast: [
+      { name: 'Isabelle Moreau', role: 'Dr. Aris', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Leo Vance', role: 'Agent Thorne', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Sofia Bianchi', role: 'The Curator', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Alex Dupont', role: 'Director' },
+      { name: 'Chloe Kim', role: 'Writer' },
+    ],
+  },
+  {
+    id: '3',
+    title: 'Cosmic Commute',
+    image: 'https://placehold.co/400x600/9F5BBA/FFFFFF.png',
+    duration: '1h 45m',
+    language: 'English',
+    genre: 'Comedy',
+    description: 'Two rival aliens, stranded on Earth, are forced to carpool to their dead-end jobs while trying to repair their spaceship.',
+    cast: [
+      { name: 'Zorp Glorb', role: 'Zorp (Voice)', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Bleep Bloop', role: 'Bleep (Voice)', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Jenna Ortega', role: 'Brenda', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Gina Carrey', role: 'Director' },
+      { name: 'Sam Rockwell', role: 'Writer' },
+    ],
+  },
+  {
+    id: '4',
+    title: 'Starlight Serenade',
+    image: 'https://placehold.co/400x600/5B6DCD/FFFFFF.png',
+    duration: '2h 5m',
+    language: 'English',
+    genre: 'Romance',
+    description: 'A struggling musician and a disillusioned astronomer find love while trying to save a historic observatory from being demolished.',
+    cast: [
+      { name: 'Chloe Grace', role: 'Luna', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Ethan Hawke', role: 'Leo', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Meryl Streep', role: 'Ms. Albright', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Nora Ephron Jr.', role: 'Director' },
+      { name: 'Richard Curtis II', role: 'Writer' },
+    ],
+  },
+  {
+    id: '5',
+    title: 'The Silent Below',
+    image: 'https://placehold.co/400x600/333333/FFFFFF.png',
+    duration: '1h 32m',
+    language: 'English',
+    genre: 'Horror',
+    description: 'A deep-sea research team awakens a primordial creature that hunts by sound in the crushing darkness of the abyss.',
+    cast: [
+      { name: 'John Krasinski', role: 'Dr. Reed', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Emily Blunt', role: 'Dr. Shaw', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Brian Tyree Henry', role: 'Jonas', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Jordan Peele', role: 'Director' },
+      { name: 'Ari Aster', role: 'Writer' },
+    ],
+  },
+  {
+    id: '6',
+    title: 'Le Spectre de Paris',
+    image: 'https://placehold.co/400x600/222222/CCCCCC.png',
+    duration: '2h 10m',
+    language: 'French',
+    genre: 'Thriller',
+    description: "Un détective obsédé traque un insaisissable voleur d'art connu sous le nom de 'Le Spectre' à travers les toits et les catacombes de Paris.",
+    cast: [
+      { name: 'Vincent Cassel', role: 'Inspecteur Dubois', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Eva Green', role: 'Solange', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Omar Sy', role: 'Le Spectre', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Jean-Pierre Jeunet', role: 'Réalisateur' },
+      { name: 'Luc Besson', role: 'Scénariste' },
+    ],
+  },
+  {
+    id: '7',
+    title: 'La Boda Imposible',
+    image: 'https://placehold.co/400x600/DD4444/FFFFFF.png',
+    duration: '1h 48m',
+    language: 'Spanish',
+    genre: 'Comedy',
+    description: 'Una boda familiar se convierte en un caos hilarante cuando el novio se da cuenta de que está enamorado de la planificadora de bodas.',
+    cast: [
+      { name: 'Gael García Bernal', role: 'Mateo', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Eiza González', role: 'Isabella', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Diego Luna', role: 'Javier', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Guillermo del Toro', role: 'Director' },
+      { name: 'Alfonso Cuarón', role: 'Writer' },
+    ],
+  },
+];
