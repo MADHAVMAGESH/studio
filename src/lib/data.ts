@@ -1,3 +1,4 @@
+
 import type { Movie } from './types';
 
 export const movies: Movie[] = [
@@ -161,6 +162,132 @@ export const movies: Movie[] = [
     crew: [
         { name: 'Pushkar–Gayathri', role: 'Director' },
         { name: 'Pushkar–Gayathri', role: 'Writer' },
+    ],
+  },
+  {
+    id: '10',
+    title: 'Leo',
+    image: 'https://placehold.co/400x600/F08C00/000000.png',
+    duration: '2h 44m',
+    language: 'Tamil',
+    genre: 'Action',
+    description: 'A mild-mannered café owner becomes a local hero through an act of violence, which sets off repercussions with a drug cartel that believes he was part of them in a past life.',
+    cast: [
+      { name: 'Vijay', role: 'Parthiban "Parthi" / Leo Das', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Sanjay Dutt', role: 'Antony Das', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Trisha Krishnan', role: 'Sathya', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Lokesh Kanagaraj', role: 'Director' },
+      { name: 'Lokesh Kanagaraj', role: 'Writer' },
+    ],
+  },
+  {
+    id: '11',
+    title: 'Coolie',
+    image: 'https://placehold.co/400x600/D4AF37/000000.png',
+    duration: '2h 30m',
+    language: 'Tamil',
+    genre: 'Action',
+    description: 'A story that revolves around a gold smuggling racket and a man who stands up against the network.',
+    cast: [
+      { name: 'Rajinikanth', role: 'Vetri', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Shruti Haasan', role: 'Lead Actress', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Sathyaraj', role: 'Role TBD', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Lokesh Kanagaraj', role: 'Director' },
+      { name: 'Lokesh Kanagaraj', role: 'Writer' },
+    ],
+  },
+  {
+    id: '12',
+    title: 'Jawan',
+    image: 'https://placehold.co/400x600/C0C0C0/000000.png',
+    duration: '2h 49m',
+    language: 'Tamil',
+    genre: 'Action',
+    description: 'A man is driven by a personal vendetta to rectify the wrongs in society, while keeping a promise made years ago.',
+    cast: [
+      { name: 'Shah Rukh Khan', role: 'Vikram Rathore / Azad', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Nayanthara', role: 'Narmada Rai', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Vijay Sethupathi', role: 'Kaalie Gaikwad', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Atlee', role: 'Director' },
+      { name: 'Atlee', role: 'Writer' },
+    ],
+  },
+  {
+    id: '13',
+    title: 'Jailer',
+    image: 'https://placehold.co/400x600/808080/FFFFFF.png',
+    duration: '2h 48m',
+    language: 'Tamil',
+    genre: 'Action',
+    description: 'A retired jailer goes on a manhunt to find his son\'s killers. But the road leads him to a familiar, albeit a bit darker, territory.',
+    cast: [
+      { name: 'Rajinikanth', role: '"Tiger" Muthuvel Pandian', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Vinayakan', role: 'Varman', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Ramya Krishnan', role: 'Vijaya "Viji" Pandian', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Nelson Dilipkumar', role: 'Director' },
+      { name: 'Nelson Dilipkumar', role: 'Writer' },
+    ],
+  },
+  {
+    id: '14',
+    title: 'The Greatest of All Time',
+    image: 'https://placehold.co/400x600/008080/FFFFFF.png',
+    duration: '2h 40m',
+    language: 'Tamil',
+    genre: 'Action',
+    description: 'A former military man is on a mission to stop a rogue scientist from unleashing a powerful weapon.',
+    cast: [
+      { name: 'Vijay', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Prashanth', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Prabhu Deva', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Venkat Prabhu', role: 'Director' },
+      { name: 'Venkat Prabhu', role: 'Writer' },
+    ],
+  },
+  {
+    id: '15',
+    title: 'Good Bad Ugly',
+    image: 'https://placehold.co/400x600/FFD700/000000.png',
+    duration: '2h 35m',
+    language: 'Tamil',
+    genre: 'Action',
+    description: 'A stylish action film that explores the three shades of a man\'s life.',
+    cast: [
+      { name: 'Ajith Kumar', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Trisha Krishnan', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Arjun Sarja', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Adhik Ravichandran', role: 'Director' },
+      { name: 'Adhik Ravichandran', role: 'Writer' },
+    ],
+  },
+  {
+    id: '16',
+    title: 'Vidaamuyarchi',
+    image: 'https://placehold.co/400x600/B7410E/FFFFFF.png',
+    duration: '2h 50m',
+    language: 'Tamil',
+    genre: 'Action',
+    description: 'An action-packed entertainer that promises high-octane stunts and a gripping storyline.',
+    cast: [
+      { name: 'Ajith Kumar', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Arjun Sarja', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Trisha Krishnan', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Magizh Thirumeni', role: 'Director' },
+      { name: 'Magizh Thirumeni', role: 'Writer' },
     ],
   },
 ];
