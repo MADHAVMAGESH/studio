@@ -363,4 +363,40 @@ export const movies: Movie[] = [
       { name: 'Juan José Campanella', role: 'Writer' },
     ],
   },
+  {
+    id: '20',
+    title: 'Miss You',
+    image: 'https://placehold.co/400x600/E91E63/FFFFFF.png',
+    duration: '2h 15m',
+    language: 'Tamil',
+    genre: 'Romance',
+    description: 'A poignant love story about two individuals who drift apart and find their way back to each other.',
+    releaseYear: 2024,
+    cast: [
+      { name: 'Kavin', role: 'Vikram', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Archana Ravichandran', role: 'Nandhini', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'N. Rajasekar', role: 'Director' },
+      { name: 'N. Rajasekar', role: 'Writer' },
+    ],
+  },
+  {
+    id: '21',
+    title: 'Joe',
+    image: 'https://placehold.co/400x600/3F51B5/FFFFFF.png',
+    duration: '2h 20m',
+    language: 'Tamil',
+    genre: 'Romance',
+    description: 'A coming-of-age romantic drama that explores the life of a young man through different phases of his love life.',
+    releaseYear: 2023,
+    cast: [
+      { name: 'Rio Raj', role: 'Joe', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Malavika Manoj', role: 'Shruthi', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Hariharan Ram S', role: 'Director' },
+      { name: 'Hariharan Ram S', role: 'Writer' },
+    ],
+  },
 ];
