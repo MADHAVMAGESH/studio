@@ -20,7 +20,7 @@ import { GenreIcon } from '@/components/genre-icon';
 import { Input } from '@/components/ui/input';
 
 const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Fantasy', 'Animation', 'Drama', 'Sci-Fi'];
-const years = [2026, 2025, 2024, 2023, 2020, 2019, 2017, 2011, 2010];
+const years = [2026, 2025, 2024, 2023, 2020, 2019, 2017, 2011, 2010, 2009, 2006, 2003, 2001, 2000, 1994, 1977, 1972];
 
 type ViewMode = 'list' | 'table';
 
@@ -99,6 +99,14 @@ export default function Home() {
     return Object.entries(groupedMovies).sort(([langA], [langB]) => {
       if (langA === 'Tamil') return -1;
       if (langB === 'Tamil') return 1;
+      if (langA === 'English') return -1;
+      if (langB === 'English') return 1;
+      if (langA === 'French') return -1;
+      if (langB === 'French') return 1;
+      if (langA === 'Spanish') return -1;
+      if (langB === 'Spanish') return 1;
+      if (langA === 'Japanese') return -1;
+      if (langB === 'Japanese') return 1;
       return langA.localeCompare(langB);
     });
   }, [groupedMovies]);

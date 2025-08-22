@@ -147,7 +147,7 @@ export const movies: Movie[] = [
     cast: [
       { name: 'Shameik Moore', role: 'Miles Morales (voice)', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Hailee Steinfeld', role: 'Gwen Stacy (voice)', avatar: 'https://placehold.co/100x100.png' },
-      { name: 'Oscar Isaac', role: 'Miguel O\'Hara (voice)', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Oscar Isaac', role: 'Miguel O\'hara (voice)', avatar: 'https://placehold.co/100x100.png' },
     ],
     crew: [
       { name: 'Joaquim Dos Santos', role: 'Director' },
@@ -910,6 +910,101 @@ export const movies: Movie[] = [
     crew: [
       { name: 'S. Shankar', role: 'Director' },
       { name: 'S. Shankar', role: 'Writer' },
+    ],
+  },
+  {
+    id: '49',
+    title: 'The Godfather',
+    image: 'https://placehold.co/400x600/000000/FFFFFF.png',
+    duration: '2h 55m',
+    language: 'English',
+    genre: 'Drama',
+    description: 'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.',
+    releaseYear: 1972,
+    cast: [
+      { name: 'Marlon Brando', role: 'Don Vito Corleone', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Al Pacino', role: 'Michael Corleone', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'James Caan', role: 'Sonny Corleone', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Francis Ford Coppola', role: 'Director' },
+      { name: 'Mario Puzo', role: 'Writer' },
+    ],
+  },
+  {
+    id: '50',
+    title: 'Star Wars: A New Hope',
+    image: 'https://placehold.co/400x600/000000/FFE81F.png',
+    duration: '2h 1m',
+    language: 'English',
+    genre: 'Sci-Fi',
+    description: 'Luke Skywalker joins forces with a Jedi Knight, a cocky pilot, a Wookiee and two droids to save the galaxy from the Empire\'s world-destroying battle station, while also attempting to rescue Princess Leia from the evil Darth Vader.',
+    releaseYear: 1977,
+    cast: [
+      { name: 'Mark Hamill', role: 'Luke Skywalker', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Harrison Ford', role: 'Han Solo', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Carrie Fisher', role: 'Princess Leia Organa', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'George Lucas', role: 'Director' },
+      { name: 'George Lucas', role: 'Writer' },
+    ],
+  },
+  {
+    id: '51',
+    title: 'Pulp Fiction',
+    image: 'https://placehold.co/400x600/F0C100/000000.png',
+    duration: '2h 34m',
+    language: 'English',
+    genre: 'Thriller',
+    description: 'The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.',
+    releaseYear: 1994,
+    cast: [
+      { name: 'John Travolta', role: 'Vincent Vega', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Uma Thurman', role: 'Mia Wallace', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Samuel L. Jackson', role: 'Jules Winnfield', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Quentin Tarantino', role: 'Director' },
+      { name: 'Quentin Tarantino', role: 'Writer' },
+    ],
+  },
+  {
+    id: '52',
+    title: 'Spirited Away',
+    image: 'https://placehold.co/400x600/C5E5F2/000000.png',
+    duration: '2h 5m',
+    language: 'Japanese',
+    genre: 'Animation',
+    description: 'During her family\'s move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.',
+    releaseYear: 2001,
+    cast: [
+      { name: 'Rumi Hiiragi', role: 'Chihiro (voice)', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Miyu Irino', role: 'Haku (voice)', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Mari Natsuki', role: 'Yubaba (voice)', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Hayao Miyazaki', role: 'Director' },
+      { name: 'Hayao Miyazaki', role: 'Writer' },
+    ],
+  },
+  {
+    id: '53',
+    title: 'Parasite',
+    image: 'https://placehold.co/400x600/808080/000000.png',
+    duration: '2h 12m',
+    language: 'Korean',
+    genre: 'Thriller',
+    description: 'Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.',
+    releaseYear: 2019,
+    cast: [
+      { name: 'Song Kang-ho', role: 'Kim Ki-taek', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Lee Sun-kyun', role: 'Park Dong-ik', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Cho Yeo-jeong', role: 'Choi Yeon-gyo', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Bong Joon Ho', role: 'Director' },
+      { name: 'Bong Joon Ho', role: 'Writer' },
     ],
   }
 ];
