@@ -1,11 +1,16 @@
 "use client";
 
+import * as React from 'react';
 import type { Movie } from '@/lib/types';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
-import { Users, User, Clock, Film } from 'lucide-react';
+import { Users, User, Clock, Film, Sparkles, Loader2 } from 'lucide-react';
 import { Separator } from './ui/separator';
+import { Button } from './ui/button';
+import { generateMoviePoster } from '@/ai/flows/generate-movie-poster';
+import { useToast } from '@/hooks/use-toast';
+
 
 interface MovieDetailsDialogProps {
   movie: Movie | null;
@@ -14,7 +19,40 @@ interface MovieDetailsDialogProps {
 }
 
 export function MovieDetailsDialog({ movie, isOpen, onOpenChange }: MovieDetailsDialogProps) {
+  const [isGenerating, setIsGenerating] = React.useState(false);
+  const [generatedPoster, setGeneratedPoster] = React.useState<string | null>(null);
+  const { toast } = useToast();
+
+  React.useEffect(() => {
+    // Reset generated poster when the dialog is closed or the movie changes
+    if (!isOpen) {
+      setTimeout(() => setGeneratedPoster(null), 300);
+    }
+  }, [isOpen]);
+
   if (!movie) return null;
+
+  const handleGeneratePoster = async () => {
+    setIsGenerating(true);
+    try {
+      const result = await generateMoviePoster({
+        title: movie.title,
+        genre: movie.genre,
+      });
+      setGeneratedPoster(result.posterDataUri);
+    } catch (error) {
+      console.error("Failed to generate poster", error);
+      toast({
+        variant: 'destructive',
+        title: 'Poster Generation Failed',
+        description: 'Could not generate a new poster. Please try again.',
+      });
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const currentImage = generatedPoster || movie.image;
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -28,15 +66,30 @@ export function MovieDetailsDialog({ movie, isOpen, onOpenChange }: MovieDetails
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-4">
-          <div className="md:col-span-1">
-            <Image
-              src={movie.image}
-              alt={movie.title}
-              width={300}
-              height={450}
-              className="rounded-lg object-cover w-full shadow-lg"
-              data-ai-hint={`${movie.genre.toLowerCase()} movie poster`}
-            />
+          <div className="md:col-span-1 space-y-4">
+            <div className="relative">
+              <Image
+                src={currentImage}
+                alt={movie.title}
+                width={300}
+                height={450}
+                className="rounded-lg object-cover w-full shadow-lg"
+                data-ai-hint={`${movie.genre.toLowerCase()} movie poster`}
+              />
+            </div>
+            <Button onClick={handleGeneratePoster} disabled={isGenerating} className="w-full">
+              {isGenerating ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Generate AI Poster
+                </>
+              )}
+            </Button>
           </div>
           <div className="md:col-span-2 space-y-6">
             <div>
