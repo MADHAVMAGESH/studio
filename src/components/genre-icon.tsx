@@ -17,8 +17,6 @@ export function GenreIcon({ genre, className }: { genre: Genre, className?: stri
       return <Heart className={commonClasses} />;
     case 'Horror':
       return <Ghost className={commonClasses} />;
-    case 'Tamil':
-      return <Film className={commonClasses} />;
     default:
       return <Film className={commonClasses} />;
   }

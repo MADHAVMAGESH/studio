@@ -21,7 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
 import type { Movie, Genre } from '@/lib/types';
 
-const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Tamil'];
+const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror'];
 
 const formSchema = z.object({
   viewingHistory: z.string().min(1, 'Please enter at least one movie you have watched.'),
@@ -101,7 +101,7 @@ export function RecommendationsDialog({ isOpen, onOpenChange, watchlistMovies }:
                   <FormItem>
                     <FormLabel>Movies you've watched</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="The Matrix&#10;Inception&#10;The Dark Knight" {...field} rows={5} />
+                      <Textarea placeholder="The Matrix\nInception\nThe Dark Knight" {...field} rows={5} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

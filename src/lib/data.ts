@@ -133,7 +133,7 @@ export const movies: Movie[] = [
     image: 'https://placehold.co/400x600/FF5733/FFFFFF.png',
     duration: '2h 25m',
     language: 'Tamil',
-    genre: 'Tamil',
+    genre: 'Action',
     description: 'An ex-convict tries to meet his daughter for the first time after leaving prison but his attempts are interrupted by a drug raid.',
     cast: [
         { name: 'Karthi', role: 'Dilli', avatar: 'https://placehold.co/100x100.png' },
@@ -151,7 +151,7 @@ export const movies: Movie[] = [
     image: 'https://placehold.co/400x600/33FF57/000000.png',
     duration: '2h 27m',
     language: 'Tamil',
-    genre: 'Tamil',
+    genre: 'Thriller',
     description: 'A neo-noir action thriller telling the story of a tough police officer who sets out to track down and kill an equally tough gangster.',
     cast: [
         { name: 'R. Madhavan', role: 'Vikram', avatar: 'https://placehold.co/100x100.png' },

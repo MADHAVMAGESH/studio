@@ -18,7 +18,7 @@ import { RecommendationsDialog } from '@/components/recommendations-dialog';
 import { List, Rows, Film, Sparkles } from 'lucide-react';
 import { GenreIcon } from '@/components/genre-icon';
 
-const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror', 'Tamil'];
+const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror'];
 
 type ViewMode = 'list' | 'table';
 
