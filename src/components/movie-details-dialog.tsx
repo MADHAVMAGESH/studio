@@ -35,7 +35,7 @@ export function MovieDetailsDialog({ movie, isOpen, onOpenChange }: MovieDetails
               width={300}
               height={450}
               className="rounded-lg object-cover w-full shadow-lg"
-              data-ai-hint="movie poster"
+              data-ai-hint={`${movie.genre.toLowerCase()} movie poster`}
             />
           </div>
           <div className="md:col-span-2 space-y-6">

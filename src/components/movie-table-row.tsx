@@ -25,7 +25,7 @@ export function MovieTableRow({ movie, isWatchlisted, onWatchlistToggle, onViewD
           width={50}
           height={75}
           className="rounded-md object-cover"
-          data-ai-hint="movie poster"
+          data-ai-hint={`${movie.genre.toLowerCase()} movie poster`}
         />
       </TableCell>
       <TableCell className="font-medium font-headline">{movie.title}</TableCell>

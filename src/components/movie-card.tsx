@@ -25,7 +25,7 @@ export function MovieCard({ movie, isWatchlisted, onWatchlistToggle, onViewDetai
             width={400}
             height={600}
             className="w-full h-auto object-cover aspect-[2/3] transition-transform duration-300 group-hover:scale-105"
-            data-ai-hint="movie poster"
+            data-ai-hint={`${movie.genre.toLowerCase()} movie poster`}
           />
           <div className="absolute top-2 right-2 flex flex-col gap-2">
             <Button
