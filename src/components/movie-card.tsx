@@ -4,7 +4,7 @@ import Image from 'next/image';
 import type { Movie } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Bookmark, Clock, Eye } from 'lucide-react';
+import { Bookmark, Clock, Eye, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 interface MovieCardProps {
@@ -45,9 +45,15 @@ export function MovieCard({ movie, isWatchlisted, onWatchlistToggle, onViewDetai
               <h3 className="text-lg font-bold font-headline text-primary-foreground truncate">{movie.title}</h3>
               <div className="flex justify-between items-center text-xs text-muted-foreground mt-1">
                  <Badge variant="secondary" className="bg-background/70 text-foreground backdrop-blur-sm">{movie.genre}</Badge>
-                 <div className="flex items-center gap-1 text-primary-foreground">
-                    <Clock size={12}/>
-                    <span>{movie.duration}</span>
+                 <div className="flex items-center gap-2 text-primary-foreground">
+                    <div className="flex items-center gap-1">
+                        <Calendar size={12}/>
+                        <span>{movie.releaseYear}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                        <Clock size={12}/>
+                        <span>{movie.duration}</span>
+                    </div>
                  </div>
               </div>
            </div>

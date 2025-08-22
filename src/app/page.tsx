@@ -15,17 +15,19 @@ import { MovieCard } from '@/components/movie-card';
 import { MovieTableRow } from '@/components/movie-table-row';
 import { MovieDetailsDialog } from '@/components/movie-details-dialog';
 import { RecommendationsDialog } from '@/components/recommendations-dialog';
-import { List, Rows, Film, Sparkles, Search } from 'lucide-react';
+import { List, Rows, Film, Sparkles, Search, Calendar } from 'lucide-react';
 import { GenreIcon } from '@/components/genre-icon';
 import { Input } from '@/components/ui/input';
 
 const genres: Genre[] = ['Action', 'Thriller', 'Comedy', 'Romance', 'Horror'];
+const years = [2025, 2024, 2023];
 
 type ViewMode = 'list' | 'table';
 
 export default function Home() {
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [selectedGenre, setSelectedGenre] = useState<Genre | 'all'>('all');
+  const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
   const [watchlist, setWatchlist] = useState<Set<string>>(new Set());
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -77,11 +79,14 @@ export default function Home() {
     if (selectedGenre !== 'all') {
       movies = movies.filter(movie => movie.genre === selectedGenre);
     }
+    if (selectedYear !== 'all') {
+        movies = movies.filter(movie => movie.releaseYear === selectedYear);
+    }
     if (searchQuery) {
         movies = movies.filter(movie => movie.title.toLowerCase().includes(searchQuery.toLowerCase()));
     }
     return movies;
-  }, [selectedGenre, searchQuery]);
+  }, [selectedGenre, selectedYear, searchQuery]);
 
   const groupedMovies = useMemo(() => {
     return filteredMovies.reduce((acc, movie) => {
@@ -171,6 +176,29 @@ export default function Home() {
                     ))}
                 </div>
             </div>
+            
+            <div className="mb-8">
+                <h2 className="text-2xl font-bold font-headline mb-4">Filter by Year</h2>
+                <div className="flex flex-wrap gap-2">
+                    <Button
+                        variant={selectedYear === 'all' ? 'default' : 'outline'}
+                        onClick={() => setSelectedYear('all')}
+                    >
+                        All Years
+                    </Button>
+                    {years.map(year => (
+                        <Button
+                            key={year}
+                            variant={selectedYear === year ? 'default' : 'outline'}
+                            onClick={() => setSelectedYear(year)}
+                            className="flex items-center gap-2"
+                        >
+                            <Calendar className="h-4 w-4" />
+                            {year}
+                        </Button>
+                    ))}
+                </div>
+            </div>
 
             {sortedLanguageGroups.length > 0 ? sortedLanguageGroups.map(([language, movies]) => (
                 <section key={language} className="mb-12">
@@ -195,6 +223,7 @@ export default function Home() {
                                     <TableHead className="w-[70px]"></TableHead>
                                     <TableHead>Title</TableHead>
                                     <TableHead>Genre</TableHead>
+                                    <TableHead>Year</TableHead>
                                     <TableHead>Duration</TableHead>
                                     <TableHead>Actions</TableHead>
                                 </TableRow>

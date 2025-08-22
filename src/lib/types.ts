@@ -21,4 +21,5 @@ export interface Movie {
   description: string;
   cast: CastMember[];
   crew: CrewMember[];
+  releaseYear: number;
 }

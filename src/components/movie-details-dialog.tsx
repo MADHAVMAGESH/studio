@@ -5,7 +5,7 @@ import type { Movie } from '@/lib/types';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Image from 'next/image';
-import { Users, User, Clock, Film, Sparkles, Loader2 } from 'lucide-react';
+import { Users, User, Clock, Film, Sparkles, Loader2, Calendar } from 'lucide-react';
 import { Separator } from './ui/separator';
 import { Button } from './ui/button';
 import { generateMoviePoster } from '@/ai/flows/generate-movie-poster';
@@ -61,6 +61,8 @@ export function MovieDetailsDialog({ movie, isOpen, onOpenChange }: MovieDetails
           <DialogTitle className="text-3xl font-bold font-headline">{movie.title}</DialogTitle>
           <DialogDescription className="flex items-center gap-4 pt-2">
             <span className="flex items-center gap-1"><Film size={16} /> {movie.genre}</span>
+            <Separator orientation="vertical" className="h-4" />
+            <span className="flex items-center gap-1"><Calendar size={16} /> {movie.releaseYear}</span>
             <Separator orientation="vertical" className="h-4" />
             <span className="flex items-center gap-1"><Clock size={16} /> {movie.duration}</span>
           </DialogDescription>

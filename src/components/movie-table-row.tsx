@@ -4,7 +4,7 @@ import Image from 'next/image';
 import type { Movie } from '@/lib/types';
 import { TableRow, TableCell } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { Bookmark, Clock, Eye } from 'lucide-react';
+import { Bookmark, Clock, Eye, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { GenreIcon } from './genre-icon';
 
@@ -34,6 +34,12 @@ export function MovieTableRow({ movie, isWatchlisted, onWatchlistToggle, onViewD
             <GenreIcon genre={movie.genre} />
             {movie.genre}
         </Badge>
+      </TableCell>
+       <TableCell className="text-muted-foreground">
+        <div className="flex items-center gap-1">
+          <Calendar size={14} />
+          {movie.releaseYear}
+        </div>
       </TableCell>
       <TableCell className="text-muted-foreground">
         <div className="flex items-center gap-1">

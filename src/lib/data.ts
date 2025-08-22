@@ -5,11 +5,12 @@ export const movies: Movie[] = [
   {
     id: '1',
     title: 'Cyber Ronin',
-    image: 'https://placehold.co/400x600/9F5BBA/262129.png',
+    image: 'https://placehold.co/400x600/9453A3/262129.png',
     duration: '2h 28m',
     language: 'English',
     genre: 'Action',
     description: 'In a neon-drenched future, a disgraced samurai must navigate the criminal underworld to save his daughter from a powerful corporation.',
+    releaseYear: 2024,
     cast: [
       { name: 'Kenji Sato', role: 'Hiro', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Anya Sharma', role: 'Cyra', avatar: 'https://placehold.co/100x100.png' },
@@ -23,11 +24,12 @@ export const movies: Movie[] = [
   {
     id: '2',
     title: 'The Crimson Cipher',
-    image: 'https://placehold.co/400x600/5B6DCD/262129.png',
+    image: 'https://placehold.co/400x600/4C5AB7/262129.png',
     duration: '1h 55m',
     language: 'English',
     genre: 'Thriller',
     description: 'A brilliant cryptographer is ensnared in a web of international espionage after she deciphers an ancient, deadly code.',
+    releaseYear: 2023,
     cast: [
       { name: 'Isabelle Moreau', role: 'Dr. Aris', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Leo Vance', role: 'Agent Thorne', avatar: 'https://placehold.co/100x100.png' },
@@ -41,11 +43,12 @@ export const movies: Movie[] = [
   {
     id: '3',
     title: 'Cosmic Commute',
-    image: 'https://placehold.co/400x600/9F5BBA/FFFFFF.png',
+    image: 'https://placehold.co/400x600/9453A3/FFFFFF.png',
     duration: '1h 45m',
     language: 'English',
     genre: 'Comedy',
     description: 'Two rival aliens, stranded on Earth, are forced to carpool to their dead-end jobs while trying to repair their spaceship.',
+    releaseYear: 2024,
     cast: [
       { name: 'Zorp Glorb', role: 'Zorp (Voice)', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Bleep Bloop', role: 'Bleep (Voice)', avatar: 'https://placehold.co/100x100.png' },
@@ -59,11 +62,12 @@ export const movies: Movie[] = [
   {
     id: '4',
     title: 'Starlight Serenade',
-    image: 'https://placehold.co/400x600/5B6DCD/FFFFFF.png',
+    image: 'https://placehold.co/400x600/4C5AB7/FFFFFF.png',
     duration: '2h 5m',
     language: 'English',
     genre: 'Romance',
     description: 'A struggling musician and a disillusioned astronomer find love while trying to save a historic observatory from being demolished.',
+    releaseYear: 2023,
     cast: [
       { name: 'Chloe Grace', role: 'Luna', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Ethan Hawke', role: 'Leo', avatar: 'https://placehold.co/100x100.png' },
@@ -82,6 +86,7 @@ export const movies: Movie[] = [
     language: 'English',
     genre: 'Horror',
     description: 'A deep-sea research team awakens a primordial creature that hunts by sound in the crushing darkness of the abyss.',
+    releaseYear: 2024,
     cast: [
       { name: 'John Krasinski', role: 'Dr. Reed', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Emily Blunt', role: 'Dr. Shaw', avatar: 'https://placehold.co/100x100.png' },
@@ -100,6 +105,7 @@ export const movies: Movie[] = [
     language: 'French',
     genre: 'Thriller',
     description: "Un détective obsédé traque un insaisissable voleur d'art connu sous le nom de 'Le Spectre' à travers les toits et les catacombes de Paris.",
+    releaseYear: 2023,
     cast: [
       { name: 'Vincent Cassel', role: 'Inspecteur Dubois', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Eva Green', role: 'Solange', avatar: 'https://placehold.co/100x100.png' },
@@ -118,6 +124,7 @@ export const movies: Movie[] = [
     language: 'Spanish',
     genre: 'Comedy',
     description: 'Una boda familiar se convierte en un caos hilarante cuando el novio se da cuenta de que está enamorado de la planificadora de bodas.',
+    releaseYear: 2024,
     cast: [
       { name: 'Gael García Bernal', role: 'Mateo', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Eiza González', role: 'Isabella', avatar: 'https://placehold.co/100x100.png' },
@@ -136,6 +143,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'An ex-convict tries to meet his daughter for the first time after leaving prison but his attempts are interrupted by a drug raid.',
+    releaseYear: 2019,
     cast: [
         { name: 'Karthi', role: 'Dilli', avatar: 'https://placehold.co/100x100.png' },
         { name: 'Narain', role: 'Bejoy', avatar: 'https://placehold.co/100x100.png' },
@@ -154,6 +162,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Thriller',
     description: 'A neo-noir action thriller telling the story of a tough police officer who sets out to track down and kill an equally tough gangster.',
+    releaseYear: 2017,
     cast: [
         { name: 'R. Madhavan', role: 'Vikram', avatar: 'https://placehold.co/100x100.png' },
         { name: 'Vijay Sethupathi', role: 'Vedha', avatar: 'https://placehold.co/100x100.png' },
@@ -172,6 +181,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'A mild-mannered café owner becomes a local hero through an act of violence, which sets off repercussions with a drug cartel that believes he was part of them in a past life.',
+    releaseYear: 2023,
     cast: [
       { name: 'Vijay', role: 'Parthiban "Parthi" / Leo Das', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Sanjay Dutt', role: 'Antony Das', avatar: 'https://placehold.co/100x100.png' },
@@ -190,6 +200,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'A story that revolves around a gold smuggling racket and a man who stands up against the network.',
+    releaseYear: 2025,
     cast: [
       { name: 'Rajinikanth', role: 'Vetri', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Shruti Haasan', role: 'Lead Actress', avatar: 'https://placehold.co/100x100.png' },
@@ -208,6 +219,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'A man is driven by a personal vendetta to rectify the wrongs in society, while keeping a promise made years ago.',
+    releaseYear: 2023,
     cast: [
       { name: 'Shah Rukh Khan', role: 'Vikram Rathore / Azad', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Nayanthara', role: 'Narmada Rai', avatar: 'https://placehold.co/100x100.png' },
@@ -226,6 +238,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'A retired jailer goes on a manhunt to find his son\'s killers. But the road leads him to a familiar, albeit a bit darker, territory.',
+    releaseYear: 2023,
     cast: [
       { name: 'Rajinikanth', role: '"Tiger" Muthuvel Pandian', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Vinayakan', role: 'Varman', avatar: 'https://placehold.co/100x100.png' },
@@ -244,6 +257,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'A former military man is on a mission to stop a rogue scientist from unleashing a powerful weapon.',
+    releaseYear: 2024,
     cast: [
       { name: 'Vijay', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Prashanth', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
@@ -262,6 +276,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'A stylish action film that explores the three shades of a man\'s life.',
+    releaseYear: 2025,
     cast: [
       { name: 'Ajith Kumar', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Trisha Krishnan', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
@@ -280,6 +295,7 @@ export const movies: Movie[] = [
     language: 'Tamil',
     genre: 'Action',
     description: 'An action-packed entertainer that promises high-octane stunts and a gripping storyline.',
+    releaseYear: 2025,
     cast: [
       { name: 'Ajith Kumar', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
       { name: 'Arjun Sarja', role: 'Character Name', avatar: 'https://placehold.co/100x100.png' },
@@ -288,6 +304,63 @@ export const movies: Movie[] = [
     crew: [
       { name: 'Magizh Thirumeni', role: 'Director' },
       { name: 'Magizh Thirumeni', role: 'Writer' },
+    ],
+  },
+  {
+    id: '17',
+    title: 'Project G',
+    image: 'https://placehold.co/400x600/7B4C8C/FFFFFF.png',
+    duration: '2h 55m',
+    language: 'English',
+    genre: 'Action',
+    description: 'A team of elite soldiers are sent to a remote island to investigate a mysterious signal, only to find themselves hunted by genetically engineered dinosaurs.',
+    releaseYear: 2025,
+    cast: [
+      { name: 'Chris Hemsworth', role: 'Captain Jax', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Zoe Saldana', role: 'Dr. Lena', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Dwayne Johnson', role: 'Rex', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Colin Trevorrow', role: 'Director' },
+      { name: 'Derek Connolly', role: 'Writer' },
+    ],
+  },
+  {
+    id: '18',
+    title: 'L\'Étoile Filante',
+    image: 'https://placehold.co/400x600/2C3E50/FFFFFF.png',
+    duration: '1h 50m',
+    language: 'French',
+    genre: 'Romance',
+    description: 'Un astronome et une artiste se rencontrent à Paris et tombent amoureux sous une pluie de météores, mais leur amour est mis à l\'épreuve par leurs chemins de vie divergents.',
+    releaseYear: 2025,
+    cast: [
+      { name: 'Louis Garrel', role: 'Pierre', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Anaïs Demoustier', role: 'Juliette', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Bérénice Bejo', role: 'Catherine', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Céline Sciamma', role: 'Réalisatrice' },
+      { name: 'Jacques Audiard', role: 'Scénariste' },
+    ],
+  },
+  {
+    id: '19',
+    title: 'El Último Baile',
+    image: 'https://placehold.co/400x600/E74C3C/FFFFFF.png',
+    duration: '2h 15m',
+    language: 'Spanish',
+    genre: 'Thriller',
+    description: 'Un détective au bord de la retraite doit résoudre une dernière affaire : le meurtre d\'une célèbre danseuse de tango, qui le mène dans le monde souterrain de Buenos Aires.',
+    releaseYear: 2025,
+    cast: [
+      { name: 'Ricardo Darín', role: 'Inspector Vargas', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Penélope Cruz', role: 'Isabella', avatar: 'https://placehold.co/100x100.png' },
+      { name: 'Javier Bardem', role: 'El Maestro', avatar: 'https://placehold.co/100x100.png' },
+    ],
+    crew: [
+      { name: 'Pedro Almodóvar', role: 'Director' },
+      { name: 'Juan José Campanella', role: 'Writer' },
     ],
   },
 ];
