@@ -101,6 +101,8 @@ export default function Home() {
       if (langB === 'Tamil') return 1;
       if (langA === 'English') return -1;
       if (langB === 'English') return 1;
+      if (langA === 'Hindi') return -1;
+      if (langB === 'Hindi') return 1;
       if (langA === 'French') return -1;
       if (langB === 'French') return 1;
       if (langA === 'Spanish') return -1;
