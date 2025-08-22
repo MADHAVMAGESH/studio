@@ -1345,4 +1345,40 @@ export const webSeries: WebSeries[] = [
         { name: 'Andrew Louis', role: 'Director' },
       ],
     },
+    {
+      id: 'ws11',
+      title: 'Heart Beat',
+      image: 'https://placehold.co/400x600/F06292/FFFFFF.png',
+      seasons: 2,
+      language: 'Tamil',
+      genre: 'Drama',
+      description: 'A medical drama that follows the lives of doctors, nurses, and patients in a high-pressure hospital environment, exploring their personal and professional challenges.',
+      releaseYear: 2024,
+      cast: [
+        { name: 'Deepa Balu', role: 'Reena', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Charukesh', role: 'RK', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Naren', role: 'Dr. Anand', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'Deepak Sundarrajan', role: 'Director' },
+      ],
+    },
+    {
+      id: 'ws12',
+      title: 'Office',
+      image: 'https://placehold.co/400x600/78909C/FFFFFF.png',
+      seasons: 8,
+      language: 'Tamil',
+      genre: 'Comedy',
+      description: 'A mockumentary-style sitcom that hilariously captures the everyday shenanigans and interpersonal relationships of employees at a Chennai-based IT company.',
+      releaseYear: 2013,
+      cast: [
+        { name: 'Karthik', role: 'Karthikeyan', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Shruti Raj', role: 'Rajalakshmi', avatar: 'https://placehold.co/100x100.png' },
+        { name: 'Vishnu', role: 'Vishnuvardhan', avatar: 'https://placehold.co/100x100.png' },
+      ],
+      crew: [
+        { name: 'Ram Vinayak', role: 'Director' },
+      ],
+    },
 ];
